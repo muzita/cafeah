@@ -1,0 +1,277 @@
+    :root {
+      box-sizing: border-box;
+      padding-top: env(safe-area-inset-top, 0px);
+      padding-bottom: env(safe-area-inset-bottom, 0px);
+      --bg: #f8f6f3;
+      --card: #fff;
+      --ink: #171422;
+      --mute: #6f6b76;
+      --line: #e8e5e1;
+      --or: #f29111;
+      --ok: #169c62;
+      color-scheme: light
+    }
+
+    @media(prefers-color-scheme:dark) {
+      :root:not([data-theme=light]) {
+        --bg: #17141a;
+        --card: #232027;
+        --ink: #f6f3f0;
+        --mute: #aaa4b0;
+        --line: #38343e;
+        --ok: #4cd095;
+        color-scheme: dark
+      }
+    }
+
+    :root[data-theme=dark] {
+      --bg: #17141a;
+      --card: #232027;
+      --ink: #f6f3f0;
+      --mute: #aaa4b0;
+      --line: #38343e;
+      --ok: #4cd095;
+      color-scheme: dark
+    }
+
+    * {
+      box-sizing: border-box
+    }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font: 500 15px "Plus Jakarta Sans", system-ui, sans-serif
+    }
+
+    main,
+    .sheet>div {
+      max-width: 440px;
+      margin: auto;
+      padding: 20px 18px
+    }
+
+    main {
+      padding-bottom: 110px
+    }
+
+    h1 {
+      font-size: 23px;
+      margin: 8px 0 2px
+    }
+
+    h2 {
+      font-size: 14px;
+      margin: 0 0 12px;
+      color: var(--mute)
+    }
+
+    p {
+      margin: 0;
+      color: var(--mute)
+    }
+
+    button,
+    input {
+      font: inherit;
+      color: inherit
+    }
+
+    button {
+      cursor: pointer;
+      border: 0;
+      background: none
+    }
+
+    :focus-visible {
+      outline: 3px solid var(--or);
+      outline-offset: 2px
+    }
+
+    .tabs {
+      display: flex;
+      background: var(--line);
+      border-radius: 30px;
+      padding: 4px;
+      margin: 18px 0
+    }
+
+    .tabs button {
+      flex: 1;
+      padding: 11px;
+      border-radius: 30px;
+      font-weight: 700
+    }
+
+    .tabs .on {
+      background: var(--card)
+    }
+
+    .card {
+      background: var(--card);
+      border-radius: 20px;
+      padding: 18px;
+      margin-bottom: 14px
+    }
+
+    .big {
+      font-size: 26px;
+      font-weight: 800
+    }
+
+    .week {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 5px;
+      margin-top: 14px;
+      text-align: center
+    }
+
+    .week div {
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 8px 0;
+      font-size: 11px
+    }
+
+    .week b {
+      display: block;
+      color: var(--ok);
+      height: 18px
+    }
+
+    .week .hoje {
+      border-color: var(--ink);
+      border-width: 2px
+    }
+
+    .row {
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 12px 0;
+      border-top: 1px solid var(--line)
+    }
+
+    .row:first-of-type {
+      border: 0
+    }
+
+    .row small {
+      display: block;
+      color: var(--mute)
+    }
+
+    .st {
+      color: var(--or);
+      font-weight: 800;
+      white-space: nowrap;
+      text-align: right
+    }
+
+    .del {
+      font-size: 12px;
+      color: var(--mute);
+      padding: 4px 0
+    }
+
+    .add {
+      position: fixed;
+      left: 18px;
+      right: 18px;
+      bottom: 0;
+      margin: 0 auto calc(16px + env(safe-area-inset-bottom, 0px));
+      max-width: 404px
+    }
+
+    .go,
+    .opt {
+      width: 100%;
+      padding: 16px;
+      border-radius: 16px;
+      font-weight: 800
+    }
+
+    .go {
+      background: var(--or);
+      color: #1d1200
+    }
+
+    .go:disabled {
+      opacity: .4
+    }
+
+    .opt {
+      background: var(--card);
+      border: 2px solid var(--line);
+      margin-bottom: 10px
+    }
+
+    .opt.on {
+      border-color: var(--or)
+    }
+
+    .sheet {
+      position: fixed;
+      inset: 0;
+      background: var(--bg);
+      overflow: auto;
+      z-index: 2;
+      padding-top: env(safe-area-inset-top, 0px)
+    }
+
+    .bar {
+      height: 6px;
+      background: var(--line);
+      border-radius: 6px;
+      margin: 10px 0 28px
+    }
+
+    .bar i {
+      display: block;
+      height: 100%;
+      background: var(--or);
+      border-radius: 6px
+    }
+
+    .sheet h1 {
+      margin-bottom: 20px
+    }
+
+    input {
+      width: 100%;
+      padding: 16px;
+      border-radius: 16px;
+      border: 2px solid var(--line);
+      background: var(--card);
+      font-size: 22px;
+      margin-bottom: 14px
+    }
+
+    .stars {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 20px
+    }
+
+    .stars button {
+      font-size: 46px;
+      color: var(--line);
+      padding: 0 6px
+    }
+
+    .stars .on {
+      color: var(--or)
+    }
+
+    .nav {
+      display: flex;
+      justify-content: space-between;
+      font-weight: 700;
+      color: var(--mute)
+    }
+
+    [hidden] {
+      display: none !important
+    }

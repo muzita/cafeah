@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="pt-PT">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Diário de Café</title>
+  <meta name="claude:search"
+    content="Diário de extrações de café para telemóvel, em português. Regista café, gramas, dose simples ou dupla, líquido e estrelas, com sequência diária e histórico.">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;700;800&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+  <main>
+    <h1 id="ola"></h1>
+    <p>Pronto para tirar um bom café?</p>
+    <div class="tabs"><button data-tab="painel">Painel</button><button data-tab="diario">Diário</button></div>
+    <div id="view" aria-live="polite">
+      <p>A carregar o teu diário…</p>
+    </div>
+  </main>
+  <div class="add"><button class="go" id="add" disabled>+ Adicionar extração</button></div>
+  <div class="sheet" id="sheet" hidden role="dialog" aria-modal="true">
+    <div id="step"></div>
+  </div>
+  <script src="js/script.js"></script>
+</body>
+
+</html>
